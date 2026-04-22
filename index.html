@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Y&Y Acceso Inteligente</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-decor"></div>
+
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <h2>Acceso al Sistema</h2>
+            <div class="input-group">
+                <label for="loginTorre">Torre:</label>
+                <input type="text" id="loginTorre" placeholder="Ej: 2">
+            </div>
+            <div class="input-group">
+                <label for="loginApto">Apartamento:</label>
+                <input type="text" id="loginApto" placeholder="Ej: 401">
+            </div>
+            <button id="loginBtn" class="login-btn">Entrar</button>
+        </div>
+    </div>
+
+    <div id="appContainer" class="app-container hidden">
+        <header>
+            <div class="logo">Palmeras I</div>
+            <div class="date-box">
+                <span id="fechaActual"></span>
+            </div>
+        </header>
+
+        <main id="home">
+            <div class="welcome-card">
+                <h3>¡Hola, <span id="nombreResidente">Willian</span>!</h3>
+                <p>Torre 2 - Apto 401</p>
+            </div>
+
+            <div id="statusBanner" class="status-indicator">
+                <i class="fas fa-shield-check"></i>
+                <span id="statusText">Verificando...</span>
+            </div>
+
+            <div class="action-zone">
+                <button id="btnAcceso" class="main-button">
+                    <div class="icon-circle">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <span>ABRIR ACCESO</span>
+                    <small>Presiona cerca de la portería</small>
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Último</span>
+                    <strong>10:15 AM</strong>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Pendiente</span>
+                    <strong id="pendienteTxt">$0.00</strong>
+                </div>
+            </div>
+
+            <div id="pagosPanel" class="payment-panel hidden">
+                <h4>Meses pagados y por pagar</h4>
+                <div id="pagosMeses" class="payment-list"></div>
+            </div>
+
+            <div id="settingsPanel" class="settings-panel hidden">
+                <h4>Configuración</h4>
+                <div class="settings-form">
+                    <button id="saveSettings" class="save-btn">Guardar</button>
+                    <div class="input-group">
+                        <label for="nombreInput">Nombre:</label>
+                        <input type="text" id="nombreInput">
+                    </div>
+                    <div class="input-group">
+                        <label for="torreInput">Torre:</label>
+                        <input type="text" id="torreInput">
+                    </div>
+                    <div class="input-group">
+                        <label for="aptoInput">Apartamento:</label>
+                        <input type="text" id="aptoInput">
+                    </div>
+                    <div class="input-group">
+                        <label for="placaInput">Placa:</label>
+                        <input type="text" id="placaInput">
+                    </div>
+                    <div class="input-group">
+                        <label for="tipoVehiculoSelect">Tipo de Vehículo:</label>
+                        <select id="tipoVehiculoSelect">
+                            <option value="carro">Carro</option>
+                            <option value="moto">Moto</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div id="navHome" class="nav-item active"><i class="fas fa-home"></i></div>
+            <div id="navPagos" class="nav-item"><i class="fas fa-file-invoice-dollar"></i></div>
+            <div id="navSettings" class="nav-item"><i class="fas fa-user-cog"></i></div>
+            <div id="navLogout" class="nav-item"><i class="fas fa-sign-out-alt"></i></div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
